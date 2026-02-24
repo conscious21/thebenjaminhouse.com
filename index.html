@@ -1,0 +1,2704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Benjamin House — Premier Private Home on the Mountain | Sewanee, TN</title>
+<script>
+(function(){
+  var h='a1524631eb4d3e3c2bac15ba3728fc311f81b1f5239b0c22c616dda072d1500c';
+  function s2h(s){return Array.from(new TextEncoder().encode(s)).reduce(function(a,b){return a+b.toString(16).padStart(2,'0')},'');}
+  async function hash(s){var b=new TextEncoder().encode(s);var d=await crypto.subtle.digest('SHA-256',b);return Array.from(new Uint8Array(d)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');}
+  if(sessionStorage.getItem('tbh_auth')===h){document.documentElement.style.visibility='visible';}
+  else{
+    document.documentElement.style.visibility='hidden';
+    window.addEventListener('DOMContentLoaded',function(){
+      var overlay=document.createElement('div');
+      overlay.id='pw-gate';
+      overlay.style.cssText='position:fixed;inset:0;z-index:99999;background:#122841;display:flex;align-items:center;justify-content:center;font-family:Inter,-apple-system,sans-serif;';
+      overlay.innerHTML='<div style="text-align:center;max-width:380px;padding:2rem;">'
+        +'<div style="font-family:Cormorant Garamond,Georgia,serif;font-size:1.8rem;color:#fff;font-weight:300;margin-bottom:0.3rem;">The Benjamin House</div>'
+        +'<div style="font-size:0.65rem;letter-spacing:0.25em;text-transform:uppercase;color:#C5A55A;margin-bottom:2.5rem;">Private Preview</div>'
+        +'<input id="pw-input" type="password" placeholder="Enter password" style="width:100%;padding:0.9rem 1.2rem;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);color:#fff;font-size:0.9rem;font-family:Inter,-apple-system,sans-serif;outline:none;margin-bottom:1rem;text-align:center;letter-spacing:0.1em;" />'
+        +'<button id="pw-btn" style="width:100%;padding:0.9rem;background:#C5A55A;color:#122841;border:none;font-size:0.7rem;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;">Enter</button>'
+        +'<div id="pw-err" style="color:#e57373;font-size:0.8rem;margin-top:1rem;opacity:0;transition:opacity 0.3s;"></div>'
+        +'</div>';
+      document.body.appendChild(overlay);
+      document.documentElement.style.visibility='visible';
+      var inp=document.getElementById('pw-input');
+      var btn=document.getElementById('pw-btn');
+      var err=document.getElementById('pw-err');
+      function tryAuth(){
+        hash(inp.value).then(function(d){
+          if(d===h){sessionStorage.setItem('tbh_auth',h);overlay.style.opacity='0';overlay.style.transition='opacity 0.5s';setTimeout(function(){overlay.remove()},500);}
+          else{err.textContent='Incorrect password';err.style.opacity='1';inp.value='';inp.focus();}
+        });
+      }
+      btn.addEventListener('click',tryAuth);
+      inp.addEventListener('keydown',function(e){if(e.key==='Enter')tryAuth();});
+      inp.focus();
+    });
+  }
+})();
+</script>
+<meta name="description" content="The Benjamin House is a brand new 2025 private 5-bedroom home on the University of the South campus in Sewanee, Tennessee. Walk to everything. Sleep in stillness. Gather in style.">
+<meta name="keywords" content="Sewanee rental, University of the South lodging, Sewanee vacation rental, Sewanee campus housing, premier Sewanee accommodation, Sewanee wedding lodging, Sewanee parents weekend">
+<meta property="og:title" content="The Benjamin House — Sewanee, Tennessee">
+<meta property="og:description" content="A premier 5-bedroom private home on the University of the South campus. Brand new 2025 remodel and redesign. Walk to everything.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================
+   CSS CUSTOM PROPERTIES
+   ============================================ */
+:root {
+  --navy: #1B3A5C;
+  --navy-deep: #122841;
+  --gold: #C5A55A;
+  --gold-light: #D4BA7A;
+  --gold-muted: rgba(197, 165, 90, 0.15);
+  --white-warm: #FAFAF7;
+  --cream: #F5F0EB;
+  --cream-dark: #EDE6DD;
+  --stone: #8C8C8C;
+  --stone-light: #B8B4AF;
+  --forest: #2D5A3D;
+  --forest-light: #3A7550;
+  --text-dark: #1a1a1a;
+  --text-body: #3d3d3d;
+  --text-muted: #6b6b6b;
+  --serif: 'Cormorant Garamond', 'Georgia', serif;
+  --sans: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+  --section-padding: clamp(5rem, 10vw, 9rem);
+  --content-max: 1200px;
+  --content-narrow: 900px;
+}
+
+/* ============================================
+   RESET & BASE
+   ============================================ */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--sans);
+  font-weight: 400;
+  color: var(--text-body);
+  background: var(--white-warm);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+.section-label {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  display: block;
+}
+
+.section-label--light {
+  color: var(--gold-light);
+}
+
+.section-label--navy {
+  color: var(--navy);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--text-dark);
+}
+
+h2.section-title {
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 300;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.02em;
+}
+
+h2.section-title em {
+  font-style: italic;
+  font-weight: 400;
+}
+
+h3.subsection-title {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 400;
+  margin-bottom: 1rem;
+}
+
+p.section-lead {
+  font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+  line-height: 1.8;
+  color: var(--text-muted);
+  max-width: 680px;
+  font-weight: 300;
+}
+
+/* ============================================
+   NAVIGATION
+   ============================================ */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 1.5rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nav--scrolled {
+  background: rgba(250, 250, 247, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 1rem 3rem;
+  box-shadow: 0 1px 0 rgba(27, 58, 92, 0.06);
+}
+
+.nav__logo {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: #fff;
+  letter-spacing: 0.02em;
+  transition: color 0.5s ease;
+}
+
+.nav--scrolled .nav__logo {
+  color: var(--navy);
+}
+
+.nav__links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  align-items: center;
+}
+
+@media (min-width: 901px) and (max-width: 1200px) {
+  .nav__links { gap: 1.3rem; }
+  .nav__link { font-size: 0.65rem; letter-spacing: 0.1em; }
+}
+
+.nav__link {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+  transition: color 0.3s ease;
+  cursor: pointer;
+}
+
+.nav--scrolled .nav__link {
+  color: var(--text-muted);
+}
+
+.nav__link:hover {
+  color: var(--gold);
+}
+
+.nav__cta {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--navy);
+  background: var(--gold);
+  padding: 0.7rem 1.8rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.nav__cta:hover {
+  background: var(--gold-light);
+  transform: translateY(-1px);
+}
+
+/* Mobile nav toggle */
+.nav__toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 1001;
+  background: none;
+  border: none;
+  padding: 0.5rem;
+}
+
+.nav__toggle span {
+  display: block;
+  width: 24px;
+  height: 1.5px;
+  background: #fff;
+  transition: all 0.3s ease;
+}
+
+.nav--scrolled .nav__toggle span {
+  background: var(--navy);
+}
+
+/* Hamburger to X animation */
+.nav__toggle--open span:nth-child(1) {
+  transform: rotate(45deg) translate(4.5px, 4.5px);
+  background: #fff;
+}
+
+.nav__toggle--open span:nth-child(2) {
+  opacity: 0;
+}
+
+.nav__toggle--open span:nth-child(3) {
+  transform: rotate(-45deg) translate(4.5px, -4.5px);
+  background: #fff;
+}
+
+/* Mobile sticky CTA */
+.mobile-cta {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 998;
+  padding: 1rem 1.5rem;
+  background: var(--navy-deep);
+  border-top: 1px solid rgba(197, 165, 90, 0.2);
+  text-align: center;
+  transform: translateY(100%);
+  transition: transform 0.4s ease;
+}
+
+.mobile-cta.visible {
+  transform: translateY(0);
+}
+
+.mobile-cta__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  max-width: 400px;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--navy-deep);
+  background: var(--gold);
+  padding: 1rem 2rem;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.mobile-cta__button:hover {
+  background: var(--gold-light);
+}
+
+@media (max-width: 900px) {
+  .mobile-cta { display: block; }
+}
+
+/* ============================================
+   HERO SECTION
+   ============================================ */
+.hero {
+  position: relative;
+  height: 100vh;
+  min-height: 700px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  transform: scale(1.05);
+  transition: transform 8s ease-out;
+  filter: brightness(1.1) contrast(1.08) saturate(1.05);
+}
+
+.hero.loaded .hero__bg img {
+  transform: scale(1);
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(18, 40, 65, 0.88) 0%,
+    rgba(18, 40, 65, 0.5) 30%,
+    rgba(18, 40, 65, 0.25) 55%,
+    rgba(18, 40, 65, 0.2) 100%
+  );
+  z-index: 1;
+}
+
+
+.hero__content {
+  position: relative;
+  z-index: 3;
+  padding: 0 clamp(2rem, 5vw, 5rem);
+  padding-bottom: clamp(4rem, 8vh, 7rem);
+  max-width: 850px;
+}
+
+.hero__eyebrow {
+  font-family: var(--sans);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: heroFadeUp 0.8s ease forwards 0.5s;
+}
+
+.hero__title {
+  font-family: var(--serif);
+  font-size: clamp(3rem, 7vw, 5.5rem);
+  font-weight: 300;
+  color: #fff;
+  line-height: 1.05;
+  margin-bottom: 1.5rem;
+  letter-spacing: -0.02em;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: heroFadeUp 1s ease forwards 0.7s;
+}
+
+.hero__title em {
+  font-style: italic;
+  font-weight: 400;
+}
+
+.hero__tagline {
+  font-family: var(--serif);
+  font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.6;
+  margin-bottom: 2.5rem;
+  max-width: 550px;
+  opacity: 0;
+  transform: translateY(25px);
+  animation: heroFadeUp 0.9s ease forwards 1s;
+}
+
+.hero__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--navy-deep);
+  background: var(--gold);
+  padding: 1rem 2.5rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: heroFadeUp 0.8s ease forwards 1.3s;
+}
+
+.hero__cta:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 40px rgba(197, 165, 90, 0.3);
+}
+
+.hero__cta svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.3s ease;
+}
+
+.hero__cta:hover svg {
+  transform: translateX(3px);
+}
+
+.hero__scroll {
+  position: absolute;
+  bottom: 2rem;
+  right: 3rem;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  opacity: 0;
+  animation: heroFadeUp 0.8s ease forwards 1.6s;
+}
+
+.hero__scroll-text {
+  font-family: var(--sans);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
+  writing-mode: vertical-rl;
+}
+
+.hero__scroll-line {
+  width: 1px;
+  height: 50px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollLine 2s ease-in-out infinite;
+}
+
+@keyframes scrollLine {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.5); transform-origin: top; }
+  50% { opacity: 1; transform: scaleY(1); }
+}
+
+@keyframes heroFadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   INTRO / ESSENCE SECTION
+   ============================================ */
+.essence {
+  padding: var(--section-padding) clamp(2rem, 5vw, 5rem);
+  text-align: center;
+  background: var(--white-warm);
+  position: relative;
+}
+
+.essence__inner {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.essence__quote {
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+  font-weight: 300;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--navy);
+  margin-bottom: 2rem;
+}
+
+.essence__divider {
+  width: 60px;
+  height: 1px;
+  background: var(--gold);
+  margin: 0 auto 2rem;
+}
+
+.essence__stats {
+  display: flex;
+  justify-content: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  flex-wrap: wrap;
+}
+
+.essence__stat {
+  text-align: center;
+}
+
+.essence__stat-number {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 300;
+  color: var(--navy);
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+
+.essence__stat-label {
+  font-family: var(--sans);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+
+/* ============================================
+   THE PROPERTY SECTION
+   ============================================ */
+.property {
+  padding: var(--section-padding) 0;
+  background: var(--cream);
+  position: relative;
+}
+
+.property__header {
+  text-align: center;
+  padding: 0 clamp(2rem, 5vw, 5rem);
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.property__header .section-lead {
+  margin: 0 auto;
+}
+
+.property__features {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 clamp(2rem, 5vw, 5rem);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+.property__feature-card {
+  background: var(--white-warm);
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.property__feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.property__feature-card:hover::before {
+  opacity: 1;
+}
+
+.property__feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(27, 58, 92, 0.08);
+}
+
+.property__feature-icon {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 1.5rem;
+  color: var(--gold);
+}
+
+.property__feature-title {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--navy);
+  margin-bottom: 0.8rem;
+}
+
+.property__feature-desc {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--text-muted);
+  font-weight: 300;
+}
+
+/* Full-width image break */
+.image-break {
+  position: relative;
+  height: 60vh;
+  min-height: 400px;
+  overflow: hidden;
+}
+
+.image-break__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: contrast(1.06) saturate(0.9) brightness(1.04);
+}
+
+.image-break__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(250, 250, 247, 0.3) 0%,
+    transparent 30%,
+    transparent 70%,
+    rgba(250, 250, 247, 0.3) 100%
+  );
+}
+
+/* Parallax section divider */
+.parallax-divider {
+  position: relative;
+  height: 50vh;
+  min-height: 350px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.parallax-divider__bg {
+  position: absolute;
+  inset: -20%;
+  z-index: 0;
+}
+
+.parallax-divider__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(1.15) saturate(1.25) contrast(1.05);
+}
+
+.parallax-divider__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 40, 65, 0.65);
+  z-index: 1;
+}
+
+.parallax-divider__content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 2rem;
+}
+
+.parallax-divider__text {
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+  font-weight: 300;
+  font-style: italic;
+  color: #fff;
+  max-width: 700px;
+  line-height: 1.4;
+}
+
+/* ============================================
+   WALK TO EVERYTHING (LOCATION)
+   ============================================ */
+.location {
+  padding: var(--section-padding) clamp(2rem, 5vw, 5rem);
+  background: var(--white-warm);
+  position: relative;
+}
+
+.location__inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+.location__header {
+  margin-bottom: clamp(3rem, 6vw, 4.5rem);
+}
+
+.location__callout {
+  background: var(--navy);
+  padding: 2.5rem 3rem;
+  margin-bottom: 3rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.location__callout-icon {
+  font-size: 2.5rem;
+  flex-shrink: 0;
+}
+
+.location__callout-text {
+  flex: 1;
+  min-width: 250px;
+}
+
+.location__callout-title {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  color: #fff;
+  margin-bottom: 0.3rem;
+}
+
+.location__callout-desc {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.65);
+  font-weight: 300;
+}
+
+.location__category-label {
+  font-family: var(--sans);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--forest);
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid rgba(45, 90, 61, 0.15);
+}
+
+.location__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.distance-card {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 1.2rem 1.5rem;
+  background: var(--cream);
+  transition: all 0.3s ease;
+  border-left: 3px solid transparent;
+}
+
+.distance-card:hover {
+  background: var(--white-warm);
+  border-left-color: var(--gold);
+  transform: translateX(4px);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+}
+
+.distance-card--featured {
+  background: var(--gold-muted);
+  border-left-color: var(--gold);
+}
+
+.distance-card--featured:hover {
+  background: rgba(197, 165, 90, 0.2);
+}
+
+.distance-card__distance {
+  text-align: center;
+  min-width: 65px;
+  flex-shrink: 0;
+}
+
+.distance-card__miles {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 400;
+  color: var(--navy);
+  line-height: 1;
+}
+
+.distance-card__unit {
+  font-family: var(--sans);
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+
+.distance-card__info {
+  flex: 1;
+}
+
+.distance-card__name {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  color: var(--text-dark);
+  margin-bottom: 0.15rem;
+}
+
+.distance-card__times {
+  font-size: 0.75rem;
+  color: var(--stone);
+  font-weight: 300;
+}
+
+.distance-card__times strong {
+  color: var(--forest);
+  font-weight: 500;
+}
+
+/* Safety callout */
+.location__safety {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-top: 3rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--cream-dark);
+}
+
+.safety-point {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.safety-point__icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.safety-point__text {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.safety-point__text strong {
+  display: block;
+  color: var(--text-dark);
+  font-weight: 500;
+  margin-bottom: 0.15rem;
+}
+
+/* ============================================
+   GUEST EXPERIENCE
+   ============================================ */
+.experience {
+  padding: var(--section-padding) clamp(2rem, 5vw, 5rem);
+  background: var(--navy);
+  position: relative;
+  overflow: hidden;
+}
+
+.experience::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(197, 165, 90, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.experience__inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+.experience .section-title {
+  color: #fff;
+}
+
+.experience .section-lead {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.experience__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.experience__card {
+  padding: 2.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.4s ease;
+  position: relative;
+}
+
+.experience__card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--gold);
+  transition: width 0.5s ease;
+}
+
+.experience__card:hover::after {
+  width: 100%;
+}
+
+.experience__card:hover {
+  border-color: rgba(197, 165, 90, 0.2);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.experience__card-icon {
+  font-size: 1.8rem;
+  margin-bottom: 1.2rem;
+}
+
+.experience__card-title {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  color: #fff;
+  margin-bottom: 0.6rem;
+}
+
+.experience__card-desc {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* ============================================
+   WHO STAYS HERE (GUEST SEGMENTS)
+   ============================================ */
+.segments {
+  padding: var(--section-padding) clamp(2rem, 5vw, 5rem);
+  background: var(--cream);
+}
+
+.segments__inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+.segments__header {
+  text-align: center;
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.segments__header .section-lead {
+  margin: 0 auto;
+}
+
+.segments__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.5rem;
+}
+
+.segment-card {
+  background: var(--white-warm);
+  padding: 2rem 2.5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  transition: all 0.3s ease;
+  border-left: 3px solid transparent;
+}
+
+.segment-card:hover {
+  border-left-color: var(--gold);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.05);
+}
+
+.segment-card__icon {
+  font-size: 2rem;
+  flex-shrink: 0;
+  line-height: 1;
+  margin-top: 0.2rem;
+}
+
+.segment-card__content {
+  flex: 1;
+}
+
+.segment-card__title {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  color: var(--navy);
+  margin-bottom: 0.4rem;
+}
+
+.segment-card__desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+.segment-card__highlight {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--forest);
+  letter-spacing: 0.05em;
+  margin-top: 0.5rem;
+  display: inline-block;
+}
+
+/* ============================================
+   THE MOUNTAIN (LOCAL GUIDE)
+   ============================================ */
+.local-guide {
+  padding: var(--section-padding) clamp(2rem, 5vw, 5rem);
+  background: var(--white-warm);
+}
+
+.local-guide__inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+.local-guide__header {
+  text-align: center;
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.local-guide__header .section-lead {
+  margin: 0 auto;
+}
+
+.local-guide__categories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2.5rem;
+}
+
+.guide-category {
+  position: relative;
+}
+
+.guide-category__icon {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.guide-category__title {
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  color: var(--navy);
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid var(--cream-dark);
+}
+
+.guide-category__items {
+  list-style: none;
+}
+
+.guide-category__item {
+  padding: 0.6rem 0;
+  font-size: 0.9rem;
+  color: var(--text-body);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.04);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.guide-category__item:last-child {
+  border-bottom: none;
+}
+
+.guide-category__item-distance {
+  font-size: 0.75rem;
+  color: var(--stone);
+  font-weight: 400;
+  flex-shrink: 0;
+  margin-left: 1rem;
+}
+
+/* ============================================
+   PRICING
+   ============================================ */
+.pricing {
+  padding: var(--section-padding) clamp(2rem, 5vw, 5rem);
+  background: var(--navy);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.pricing::before {
+  content: '';
+  position: absolute;
+  bottom: -30%;
+  left: -10%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(197, 165, 90, 0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.pricing__inner {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.pricing .section-title {
+  color: #fff;
+}
+
+.pricing__from {
+  font-family: var(--sans);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.5rem;
+}
+
+.pricing__amount {
+  font-family: var(--serif);
+  font-size: clamp(3.5rem, 8vw, 5.5rem);
+  font-weight: 300;
+  color: #fff;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.pricing__per {
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 300;
+  margin-bottom: 3rem;
+}
+
+.pricing__value {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 2rem 2.5rem;
+  max-width: 500px;
+  margin: 0 auto 3rem;
+}
+
+.pricing__value-calc {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  color: var(--gold-light);
+  margin-bottom: 0.5rem;
+}
+
+.pricing__value-context {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+.pricing__note {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.4);
+  font-weight: 300;
+  margin-bottom: 3rem;
+  font-style: italic;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.pricing__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--navy-deep);
+  background: var(--gold);
+  padding: 1.1rem 3rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+.pricing__cta:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 40px rgba(197, 165, 90, 0.3);
+}
+
+/* ============================================
+   ABOUT YOUR HOSTS
+   ============================================ */
+.hosts {
+  padding: var(--section-padding) clamp(2rem, 5vw, 5rem);
+  background: var(--cream);
+}
+
+.hosts__inner {
+  max-width: var(--content-narrow);
+  margin: 0 auto;
+}
+
+.hosts__header {
+  text-align: center;
+  margin-bottom: clamp(3rem, 6vw, 4.5rem);
+}
+
+.hosts__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 3rem;
+}
+
+.host-card {
+  text-align: center;
+}
+
+.host-card__avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  margin: 0 auto 1.5rem;
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif);
+  font-size: 2rem;
+  color: var(--gold);
+  font-weight: 300;
+}
+
+.host-card__name {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  color: var(--navy);
+  margin-bottom: 0.3rem;
+}
+
+.host-card__role {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+
+.host-card__bio {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* ============================================
+   REVIEWS / SOCIAL PROOF
+   ============================================ */
+.reviews {
+  padding: var(--section-padding) clamp(2rem, 5vw, 5rem);
+  background: var(--white-warm);
+  text-align: center;
+}
+
+.reviews__inner {
+  max-width: var(--content-narrow);
+  margin: 0 auto;
+}
+
+.reviews__rating {
+  margin-bottom: 2.5rem;
+}
+
+.reviews__stars {
+  font-size: 1.5rem;
+  color: var(--gold);
+  letter-spacing: 0.3em;
+  margin-bottom: 0.8rem;
+}
+
+.reviews__score {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 300;
+  color: var(--navy);
+  line-height: 1;
+  margin-bottom: 0.3rem;
+}
+
+.reviews__label {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--stone);
+}
+
+.reviews__badges {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+}
+
+.review-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1.5rem;
+  background: var(--cream);
+  font-size: 0.8rem;
+  color: var(--text-body);
+}
+
+.review-badge__icon {
+  font-size: 1.2rem;
+}
+
+.review-badge strong {
+  font-weight: 500;
+}
+
+.reviews__placeholder {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--stone);
+  line-height: 1.6;
+  padding: 2.5rem;
+  border: 1px dashed var(--cream-dark);
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ============================================
+   CLOSING / EMOTIONAL LANDING
+   ============================================ */
+.closing {
+  position: relative;
+  padding: clamp(6rem, 12vw, 10rem) clamp(2rem, 5vw, 5rem);
+  text-align: center;
+  overflow: hidden;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.closing__bg {
+  position: absolute;
+  inset: -10%;
+  z-index: 0;
+}
+
+.closing__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(1.2) saturate(1.3) contrast(1.08);
+}
+
+.closing__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(18, 40, 65, 0.6) 0%,
+    rgba(18, 40, 65, 0.7) 50%,
+    rgba(18, 40, 65, 0.8) 100%
+  );
+  z-index: 1;
+}
+
+.closing__content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+}
+
+.closing__title {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 300;
+  color: #fff;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.closing__title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--gold-light);
+}
+
+.closing__subtitle {
+  font-family: var(--serif);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.65);
+  margin-bottom: 3rem;
+  line-height: 1.6;
+}
+
+.closing__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--navy-deep);
+  background: var(--gold);
+  padding: 1.1rem 3rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+.closing__cta:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 40px rgba(197, 165, 90, 0.3);
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+.footer {
+  background: var(--navy-deep);
+  padding: 4rem clamp(2rem, 5vw, 5rem) 2.5rem;
+}
+
+.footer__inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+.footer__top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.footer__brand-name {
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  color: #fff;
+  font-weight: 400;
+  margin-bottom: 0.8rem;
+}
+
+.footer__brand-address {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.4);
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+.footer__heading {
+  font-family: var(--sans);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.2rem;
+}
+
+.footer__links {
+  list-style: none;
+}
+
+.footer__links li {
+  margin-bottom: 0.6rem;
+}
+
+.footer__links a {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 300;
+  transition: color 0.3s ease;
+}
+
+.footer__links a:hover {
+  color: var(--gold-light);
+}
+
+.footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer__copyright {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.3);
+  font-weight: 300;
+}
+
+.footer__credit {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.2);
+  font-weight: 300;
+}
+
+/* ============================================
+   SCROLL ANIMATIONS
+   ============================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* Stagger grid children */
+.stagger-grid .reveal:nth-child(1) { transition-delay: 0s; }
+.stagger-grid .reveal:nth-child(2) { transition-delay: 0.1s; }
+.stagger-grid .reveal:nth-child(3) { transition-delay: 0.15s; }
+.stagger-grid .reveal:nth-child(4) { transition-delay: 0.2s; }
+.stagger-grid .reveal:nth-child(5) { transition-delay: 0.25s; }
+.stagger-grid .reveal:nth-child(6) { transition-delay: 0.3s; }
+.stagger-grid .reveal:nth-child(7) { transition-delay: 0.35s; }
+
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 900px) {
+  .nav__links {
+    display: none;
+  }
+
+  .nav__toggle {
+    display: flex;
+  }
+
+  .nav__links--open {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(18, 40, 65, 0.98);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    z-index: 999;
+  }
+
+  .nav__links--open .nav__link {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 0.85rem;
+  }
+
+  .nav__links--open .nav__cta {
+    margin-top: 1rem;
+  }
+
+  .footer__top {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .location__callout {
+    padding: 2rem;
+  }
+
+  .hosts__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .segments__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero__content {
+    padding-bottom: 3rem;
+  }
+
+  .hero__scroll {
+    display: none;
+  }
+
+  /* Add bottom padding so mobile sticky CTA doesn't overlap footer */
+  .footer {
+    padding-bottom: 6rem;
+  }
+
+  .essence__stats {
+    gap: 1.5rem;
+  }
+
+  .property__features {
+    grid-template-columns: 1fr;
+  }
+
+  .location__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nav {
+    padding: 1rem 1.5rem;
+  }
+
+  .nav--scrolled {
+    padding: 0.8rem 1.5rem;
+  }
+}
+
+/* ============================================
+   UTILITY
+   ============================================ */
+.text-center { text-align: center; }
+.mb-0 { margin-bottom: 0; }
+
+/* Smooth scrollbar styling for webkit */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--white-warm);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--stone-light);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--stone);
+}
+</style>
+</head>
+<body>
+
+
+<!-- ============================================
+     NAVIGATION
+     ============================================ -->
+<nav class="nav" id="nav">
+  <a href="#hero" class="nav__logo">The Benjamin House</a>
+  <ul class="nav__links" id="navLinks">
+    <li><a href="#property" class="nav__link">The Property</a></li>
+    <li><a href="#location" class="nav__link">Location</a></li>
+    <li><a href="#experience" class="nav__link">Experience</a></li>
+    <li><a href="#local-guide" class="nav__link">The Mountain</a></li>
+    <li><a href="#pricing" class="nav__link">Pricing</a></li>
+    <li><a href="#hosts" class="nav__link">The Team</a></li>
+    <li><a href="https://www.airbnb.com" target="_blank" rel="noopener" class="nav__cta">Book Your Stay</a></li>
+  </ul>
+  <button class="nav__toggle" id="navToggle" aria-label="Toggle navigation">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</nav>
+
+<!-- ============================================
+     HERO
+     ============================================ -->
+<section class="hero" id="hero">
+  <div class="hero__bg">
+    <img src="images/benjamin-house-exterior.jpg"
+         alt="The Benjamin House — a private home with a 63-foot deck elevated among the hardwood forest canopy on the Sewanee Domain"
+         loading="eager">
+  </div>
+  <div class="hero__overlay"></div>
+  <div class="hero__content">
+    <span class="hero__eyebrow">Sewanee, Tennessee &middot; On the Domain</span>
+    <h1 class="hero__title">The Benjamin<br><em>House</em></h1>
+    <p class="hero__tagline">Walk to everything. Sleep in stillness. Gather in style.</p>
+    <a href="https://www.airbnb.com" target="_blank" rel="noopener" class="hero__cta">
+      Book Your Stay
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+  <div class="hero__scroll">
+    <span class="hero__scroll-text">Scroll</span>
+    <div class="hero__scroll-line"></div>
+  </div>
+</section>
+
+<!-- ============================================
+     ESSENCE / INTRO
+     ============================================ -->
+<section class="essence" id="essence">
+  <div class="essence__inner reveal">
+    <span class="section-label section-label--navy">A Premier Private Home</span>
+    <p class="essence__quote">
+      Brand new 2025 remodel and redesign on the University of the South campus. Five bedrooms. A 63-foot deck
+      in the trees. Modern, artfully designed interiors with Sewanee touches throughout — and you can walk to every game,
+      every chapel service, and every campus tradition.
+    </p>
+    <div class="essence__divider"></div>
+    <div class="essence__stats">
+      <div class="essence__stat">
+        <div class="essence__stat-number">5</div>
+        <div class="essence__stat-label">Bedrooms</div>
+      </div>
+      <div class="essence__stat">
+        <div class="essence__stat-number">4.5</div>
+        <div class="essence__stat-label">Bathrooms</div>
+      </div>
+      <div class="essence__stat">
+        <div class="essence__stat-number">14</div>
+        <div class="essence__stat-label">Guests</div>
+      </div>
+      <div class="essence__stat">
+        <div class="essence__stat-number">63<span style="font-size:0.5em; font-family: var(--sans); color: var(--stone);">ft</span></div>
+        <div class="essence__stat-label">Deck</div>
+      </div>
+      <div class="essence__stat">
+        <div class="essence__stat-number">4.9</div>
+        <div class="essence__stat-label">Guest Rating</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     THE PROPERTY
+     ============================================ -->
+<section class="property" id="property">
+  <div class="property__header reveal">
+    <span class="section-label">The Property</span>
+    <h2 class="section-title">Completely remodeled <em>in 2025</em></h2>
+    <p class="section-lead">
+      The Benjamin House was rebuilt for gathering — a chef's kitchen
+      that seats fourteen, a deck that stretches sixty-three feet into the trees, and room for everyone.
+    </p>
+    <p class="section-lead" style="margin-top: 0.8rem; font-style: italic; opacity: 0.85;">
+      Complete remodel and interior design by Debbie Ball, Sewanee '78 — worldwide influence with Sewanee touches throughout.
+    </p>
+  </div>
+  <div class="property__features stagger-grid">
+    <div class="property__feature-card reveal">
+      <svg class="property__feature-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="8" width="32" height="24" rx="2"/><line x1="20" y1="8" x2="20" y2="32"/><line x1="4" y1="20" x2="36" y2="20"/></svg>
+      <h3 class="property__feature-title">Five Private Bedrooms</h3>
+      <p class="property__feature-desc">
+        Five bedrooms with premium bedding, ample closet space, and
+        natural light. Four full bathrooms plus a half bath — everyone has their own space.
+      </p>
+    </div>
+    <div class="property__feature-card reveal">
+      <svg class="property__feature-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 28h28M6 28V14l14-6 14 6v14"/><rect x="16" y="20" width="8" height="8"/></svg>
+      <h3 class="property__feature-title">Chef's Kitchen</h3>
+      <p class="property__feature-desc">
+        Premium appliances, generous counter space, and a dining area for fourteen.
+        A dedicated coffee station for slow mornings on the mountain.
+      </p>
+    </div>
+    <div class="property__feature-card reveal">
+      <svg class="property__feature-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 32h32"/><path d="M8 32V12h8v20"/><path d="M24 32V18h8v14"/><path d="M4 12l16-6 16 6"/></svg>
+      <h3 class="property__feature-title">63-Foot Deck</h3>
+      <p class="property__feature-desc">
+        The best part of the house. Sixty-three feet of deck stretching into the tree canopy —
+        morning coffee, evening drinks, or just sitting together under the stars.
+      </p>
+    </div>
+    <div class="property__feature-card reveal">
+      <svg class="property__feature-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="20" cy="20" r="14"/><path d="M20 6a14 14 0 0 1 0 28"/><path d="M12 12c4 4 12 4 16 0"/><path d="M12 28c4-4 12-4 16 0"/></svg>
+      <h3 class="property__feature-title">Smart Home Technology</h3>
+      <p class="property__feature-desc">
+        Keyless entry with time-limited guest codes, high-speed WiFi, smart TVs in every
+        gathering space, and central HVAC for year-round comfort.
+      </p>
+    </div>
+    <div class="property__feature-card reveal">
+      <svg class="property__feature-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 4c-6 8-14 14-14 22a14 14 0 0 0 28 0c0-8-8-14-14-22z"/></svg>
+      <h3 class="property__feature-title">Forest Setting</h3>
+      <p class="property__feature-desc">
+        Nestled in the hardwood forest of the Cumberland Plateau at 2,000 feet.
+        Private walking trails begin at your doorstep. Mountain views in every direction.
+      </p>
+    </div>
+    <div class="property__feature-card reveal">
+      <svg class="property__feature-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 32l6-16 6 10 6-8 6 14"/><circle cx="30" cy="10" r="4"/></svg>
+      <h3 class="property__feature-title">Gathering Spaces</h3>
+      <p class="property__feature-desc">
+        Multiple indoor and outdoor living areas — a fireside living room,
+        outdoor seating areas, board games, and room for everyone to be together or apart.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     PARALLAX DIVIDER
+     ============================================ -->
+<div class="parallax-divider" data-parallax>
+  <div class="parallax-divider__bg">
+    <img src="images/memorial-cross.jpg"
+         alt="The Sewanee Memorial Cross at the end of a dark forest road — light breaking through the canopy on the Domain" loading="lazy">
+  </div>
+  <div class="parallax-divider__overlay"></div>
+  <div class="parallax-divider__content reveal">
+    <p class="parallax-divider__text">
+      On the Domain. In the forest. Walking distance to everything that matters.
+    </p>
+  </div>
+</div>
+
+<!-- ============================================
+     WALK TO EVERYTHING (LOCATION)
+     ============================================ -->
+<section class="location" id="location">
+  <div class="location__inner">
+    <div class="location__header reveal">
+      <span class="section-label">Walk to Everything</span>
+      <h2 class="section-title">Walk to everything<br><em>on campus</em></h2>
+      <p class="section-lead">
+        No rideshare. No designated driver. No parking stress. Walk to every game,
+        every service, every Sewanee tradition — and walk home under the stars.
+      </p>
+    </div>
+
+    <!-- Puett Field Callout -->
+    <div class="location__callout reveal">
+      <div class="location__callout-icon">&#9917;</div>
+      <div class="location__callout-text">
+        <div class="location__callout-title">Puett Field — 5 Minute Walk</div>
+        <div class="location__callout-desc">Soccer, lacrosse, and field hockey. Just 0.2 miles from your front door. The closest home rental to Sewanee athletics.</div>
+      </div>
+    </div>
+
+    <!-- Walking Distance -->
+    <div class="location__category-label reveal">Walking Distance — On the Domain</div>
+    <div class="location__grid stagger-grid">
+      <div class="distance-card distance-card--featured reveal">
+        <div class="distance-card__distance">
+          <div class="distance-card__miles">0.2</div>
+          <div class="distance-card__unit">miles</div>
+        </div>
+        <div class="distance-card__info">
+          <div class="distance-card__name">Puett Field</div>
+          <div class="distance-card__times"><strong>5 min walk</strong> &middot; 1 min drive</div>
+        </div>
+      </div>
+      <div class="distance-card reveal">
+        <div class="distance-card__distance">
+          <div class="distance-card__miles">0.7</div>
+          <div class="distance-card__unit">miles</div>
+        </div>
+        <div class="distance-card__info">
+          <div class="distance-card__name">Sewanee Village</div>
+          <div class="distance-card__times"><strong>16 min walk</strong> &middot; 3 min drive</div>
+        </div>
+      </div>
+      <div class="distance-card reveal">
+        <div class="distance-card__distance">
+          <div class="distance-card__miles">0.8</div>
+          <div class="distance-card__unit">miles</div>
+        </div>
+        <div class="distance-card__info">
+          <div class="distance-card__name">All Saints' Chapel</div>
+          <div class="distance-card__times"><strong>19 min walk</strong> &middot; 3 min drive</div>
+        </div>
+      </div>
+      <div class="distance-card reveal">
+        <div class="distance-card__distance">
+          <div class="distance-card__miles">0.9</div>
+          <div class="distance-card__unit">miles</div>
+        </div>
+        <div class="distance-card__info">
+          <div class="distance-card__name">The Memorial Cross</div>
+          <div class="distance-card__times"><strong>19 min walk</strong> &middot; 3 min drive</div>
+        </div>
+      </div>
+      <div class="distance-card reveal">
+        <div class="distance-card__distance">
+          <div class="distance-card__miles">0.9</div>
+          <div class="distance-card__unit">miles</div>
+        </div>
+        <div class="distance-card__info">
+          <div class="distance-card__name">Abbo's Alley Gazebo</div>
+          <div class="distance-card__times"><strong>20 min walk</strong> &middot; 3 min drive</div>
+        </div>
+      </div>
+      <div class="distance-card reveal">
+        <div class="distance-card__distance">
+          <div class="distance-card__miles">1.0</div>
+          <div class="distance-card__unit">miles</div>
+        </div>
+        <div class="distance-card__info">
+          <div class="distance-card__name">Morgan's Steep</div>
+          <div class="distance-card__times"><strong>21 min walk</strong> &middot; 4 min drive</div>
+        </div>
+      </div>
+      <div class="distance-card reveal">
+        <div class="distance-card__distance">
+          <div class="distance-card__miles">1.1</div>
+          <div class="distance-card__unit">miles</div>
+        </div>
+        <div class="distance-card__info">
+          <div class="distance-card__name">Fowler Sport &amp; Fitness Center</div>
+          <div class="distance-card__times"><strong>25 min walk</strong> &middot; 4 min drive</div>
+        </div>
+      </div>
+      <div class="distance-card reveal">
+        <div class="distance-card__distance">
+          <div class="distance-card__miles">1.3</div>
+          <div class="distance-card__unit">miles</div>
+        </div>
+        <div class="distance-card__info">
+          <div class="distance-card__name">McGee Field at Harris Stadium</div>
+          <div class="distance-card__times"><strong>29 min walk</strong> &middot; 5 min drive</div>
+        </div>
+      </div>
+      <div class="distance-card reveal">
+        <div class="distance-card__distance">
+          <div class="distance-card__miles">1.4</div>
+          <div class="distance-card__unit">miles</div>
+        </div>
+        <div class="distance-card__info">
+          <div class="distance-card__name">Sewanee Inn</div>
+          <div class="distance-card__times"><strong>31 min walk</strong> &middot; 5 min drive</div>
+        </div>
+      </div>
+      <div class="distance-card reveal">
+        <div class="distance-card__distance">
+          <div class="distance-card__miles">1.6</div>
+          <div class="distance-card__unit">miles</div>
+        </div>
+        <div class="distance-card__info">
+          <div class="distance-card__name">Lake Cheston</div>
+          <div class="distance-card__times"><strong>37 min walk</strong> &middot; 7 min drive</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Short Drive -->
+    <div class="location__category-label reveal" style="margin-top: 2rem;">Short Drive — Off the Mountain</div>
+    <div class="location__grid stagger-grid">
+      <div class="distance-card reveal">
+        <div class="distance-card__distance">
+          <div class="distance-card__miles">6.5</div>
+          <div class="distance-card__unit">miles</div>
+        </div>
+        <div class="distance-card__info">
+          <div class="distance-card__name">Monteagle</div>
+          <div class="distance-card__times">11 min drive &middot; I-24, restaurants, groceries</div>
+        </div>
+      </div>
+      <div class="distance-card reveal">
+        <div class="distance-card__distance">
+          <div class="distance-card__miles">9.6</div>
+          <div class="distance-card__unit">miles</div>
+        </div>
+        <div class="distance-card__info">
+          <div class="distance-card__name">South Cumberland State Park</div>
+          <div class="distance-card__times">16 min drive &middot; Visitor Center</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Safety Points -->
+    <div class="location__safety reveal">
+      <div class="safety-point">
+        <div class="safety-point__icon">&#128737;</div>
+        <div class="safety-point__text">
+          <strong>Campus Security</strong>
+          University police patrol 24/7. Lit walkways throughout the Domain.
+        </div>
+      </div>
+      <div class="safety-point">
+        <div class="safety-point__icon">&#127769;</div>
+        <div class="safety-point__text">
+          <strong>Zero DUI Risk</strong>
+          Walk home after evening events. No rideshare needed — limited Uber/Lyft on the mountain.
+        </div>
+      </div>
+      <div class="safety-point">
+        <div class="safety-point__icon">&#127795;</div>
+        <div class="safety-point__text">
+          <strong>On the Domain</strong>
+          Inside the 13,000-acre campus. Private, secure, and surrounded by nature.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     GUEST EXPERIENCE
+     ============================================ -->
+<section class="experience" id="experience">
+  <div class="experience__inner">
+    <div class="reveal">
+      <span class="section-label section-label--light">The Experience</span>
+      <h2 class="section-title">More than a <em>place to stay</em></h2>
+      <p class="section-lead">
+        We tried to think of everything — from the moment you get your
+        entry code to the morning you leave planning your next trip back.
+      </p>
+    </div>
+    <div class="experience__grid stagger-grid">
+      <div class="experience__card reveal">
+        <div class="experience__card-icon">&#128273;</div>
+        <h3 class="experience__card-title">Seamless Arrival</h3>
+        <p class="experience__card-desc">
+          Smart keyless entry with a unique, time-limited code. No key exchange,
+          no check-in counter. Arrive on your schedule.
+        </p>
+      </div>
+      <div class="experience__card reveal">
+        <div class="experience__card-icon">&#127860;</div>
+        <h3 class="experience__card-title">Cook Together</h3>
+        <p class="experience__card-desc">
+          The chef's kitchen is built for gathering — fourteen seats at the table,
+          premium appliances, a coffee station, and everything you need to make it yours.
+        </p>
+      </div>
+      <div class="experience__card reveal">
+        <div class="experience__card-icon">&#127794;</div>
+        <h3 class="experience__card-title">Private Trails</h3>
+        <p class="experience__card-desc">
+          Step off the deck and onto walking trails through the hardwood forest.
+          No need to drive anywhere for your morning walk or evening stroll.
+        </p>
+      </div>
+      <div class="experience__card reveal">
+        <div class="experience__card-icon">&#128054;</div>
+        <h3 class="experience__card-title">Pet Friendly</h3>
+        <p class="experience__card-desc">
+          Bring the whole family. Pet bowls provided, and miles of forest trails
+          and your dog will love it too.
+        </p>
+      </div>
+      <div class="experience__card reveal">
+        <div class="experience__card-icon">&#127967;</div>
+        <h3 class="experience__card-title">Local Knowledge</h3>
+        <p class="experience__card-desc">
+          Our team are Sewanee alumni who actually live here —
+          ask us about the best trails, the quietest overlooks, and where to eat.
+        </p>
+      </div>
+      <div class="experience__card reveal">
+        <div class="experience__card-icon">&#127776;</div>
+        <h3 class="experience__card-title">Every Comfort</h3>
+        <p class="experience__card-desc">
+          High-speed WiFi, smart TVs, fireplace, washer/dryer, extra linens,
+          iron, hair dryers — everything you'd want is already here.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     ALL SAINTS' CHAPEL IMAGE BREAK
+     ============================================ -->
+<div class="image-break">
+  <img class="image-break__img" src="images/all-saints-chapel.jpg"
+       alt="All Saints' Chapel at the University of the South — Gothic stone facade with rose window at dusk on the Sewanee campus" loading="lazy">
+  <div class="image-break__overlay"></div>
+</div>
+
+<!-- ============================================
+     WHO STAYS HERE
+     ============================================ -->
+<section class="segments" id="segments">
+  <div class="segments__inner">
+    <div class="segments__header reveal">
+      <span class="section-label">Who Stays Here</span>
+      <h2 class="section-title">Built for <em>gatherings</em></h2>
+      <p class="section-lead">
+        From move-in weekend to Commencement, from wedding celebrations to quiet retreats —
+        The Benjamin House is where Sewanee memories are made.
+      </p>
+    </div>
+    <div class="segments__grid stagger-grid">
+      <div class="segment-card reveal">
+        <div class="segment-card__icon">&#127891;</div>
+        <div class="segment-card__content">
+          <h3 class="segment-card__title">University Families</h3>
+          <p class="segment-card__desc">
+            Parents Weekend, move-in, graduation — bring the whole family and walk to every event.
+            Fourteen guests, five bedrooms, no one left at the hotel.
+          </p>
+          <span class="segment-card__highlight">Walk to campus in minutes</span>
+        </div>
+      </div>
+      <div class="segment-card reveal">
+        <div class="segment-card__icon">&#128141;</div>
+        <div class="segment-card__content">
+          <h3 class="segment-card__title">Wedding Parties</h3>
+          <p class="segment-card__desc">
+            All Saints' Chapel is a 19-minute walk. Gather the bridal party,
+            the family, or the out-of-town guests — all under one roof, steps from the ceremony.
+          </p>
+          <span class="segment-card__highlight">All Saints' Chapel — 0.8 mi walk</span>
+        </div>
+      </div>
+      <div class="segment-card reveal">
+        <div class="segment-card__icon">&#127944;</div>
+        <div class="segment-card__content">
+          <h3 class="segment-card__title">Athletics Families</h3>
+          <p class="segment-card__desc">
+            Puett Field is a five-minute walk. Harris Stadium is just beyond.
+            No other rental puts you this close to game day.
+          </p>
+          <span class="segment-card__highlight">Puett Field — 0.2 mi / 5 min walk</span>
+        </div>
+      </div>
+      <div class="segment-card reveal">
+        <div class="segment-card__icon">&#127968;</div>
+        <div class="segment-card__content">
+          <h3 class="segment-card__title">Alumni &amp; Reunions</h3>
+          <p class="segment-card__desc">
+            Homecoming, class reunions, or just coming back to the mountain —
+            gather your people in a home that honors the place you love.
+          </p>
+          <span class="segment-card__highlight">Sewanee Village — 16 min walk</span>
+        </div>
+      </div>
+      <div class="segment-card reveal">
+        <div class="segment-card__icon">&#127926;</div>
+        <div class="segment-card__content">
+          <h3 class="segment-card__title">Conference &amp; Festival Guests</h3>
+          <p class="segment-card__desc">
+            Writers' Conference, Music Festival, or Bonnaroo (just 30 minutes away) —
+            a beautiful home base when the mountain fills up.
+          </p>
+          <span class="segment-card__highlight">Event-season availability</span>
+        </div>
+      </div>
+      <div class="segment-card reveal">
+        <div class="segment-card__icon">&#128218;</div>
+        <div class="segment-card__content">
+          <h3 class="segment-card__title">Retreat Seekers</h3>
+          <p class="segment-card__desc">
+            Writers, creatives, wellness groups — the forest setting, private trails,
+            and mountain stillness make this the ideal space for focused, restorative time.
+          </p>
+          <span class="segment-card__highlight">Private forest trails from the property</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     PARALLAX DIVIDER 2
+     ============================================ -->
+<div class="parallax-divider" data-parallax>
+  <div class="parallax-divider__bg">
+    <img src="images/sewanee-soccer.jpg"
+         alt="Sewanee Tigers soccer match with fans lining the hillside amid fall foliage at Puett Field" loading="lazy">
+  </div>
+  <div class="parallax-divider__overlay"></div>
+  <div class="parallax-divider__content reveal">
+    <p class="parallax-divider__text">
+      At $1,000 per night for fourteen guests, that's $71 per person —
+      less than a single room at the Sewanee Inn.
+    </p>
+  </div>
+</div>
+
+<!-- ============================================
+     THE MOUNTAIN (LOCAL GUIDE)
+     ============================================ -->
+<section class="local-guide" id="local-guide">
+  <div class="local-guide__inner">
+    <div class="local-guide__header reveal">
+      <span class="section-label">The Mountain</span>
+      <h2 class="section-title">Your guide to <em>Sewanee</em></h2>
+      <p class="section-lead">
+        The Domain spans 13,000 acres atop the Cumberland Plateau. Here's what's waiting
+        beyond your front door.
+      </p>
+    </div>
+    <div class="local-guide__categories">
+      <div class="guide-category reveal">
+        <div class="guide-category__icon">&#127860;</div>
+        <h3 class="guide-category__title">Dining</h3>
+        <ul class="guide-category__items">
+          <li class="guide-category__item">
+            Sewanee Market
+            <span class="guide-category__item-distance">In the Village</span>
+          </li>
+          <li class="guide-category__item">
+            Blue Chair Tavern
+            <span class="guide-category__item-distance">In the Village</span>
+          </li>
+          <li class="guide-category__item">
+            Stirling's Coffee House
+            <span class="guide-category__item-distance">In the Village</span>
+          </li>
+          <li class="guide-category__item">
+            Pearl's Fine Dining
+            <span class="guide-category__item-distance">In the Village</span>
+          </li>
+        </ul>
+      </div>
+      <div class="guide-category reveal">
+        <div class="guide-category__icon">&#127956;</div>
+        <h3 class="guide-category__title">Hiking &amp; Nature</h3>
+        <ul class="guide-category__items">
+          <li class="guide-category__item">
+            Perimeter Trail
+            <span class="guide-category__item-distance">20+ miles on the Domain</span>
+          </li>
+          <li class="guide-category__item">
+            Morgan's Steep Overlook
+            <span class="guide-category__item-distance">1.0 mi walk</span>
+          </li>
+          <li class="guide-category__item">
+            Bridal Veil Falls
+            <span class="guide-category__item-distance">Short drive</span>
+          </li>
+          <li class="guide-category__item">
+            Shakerag Hollow
+            <span class="guide-category__item-distance">On the Domain</span>
+          </li>
+        </ul>
+      </div>
+      <div class="guide-category reveal">
+        <div class="guide-category__icon">&#127749;</div>
+        <h3 class="guide-category__title">Scenic Overlooks</h3>
+        <ul class="guide-category__items">
+          <li class="guide-category__item">
+            Memorial Cross
+            <span class="guide-category__item-distance">0.9 mi walk</span>
+          </li>
+          <li class="guide-category__item">
+            Green's View
+            <span class="guide-category__item-distance">On the Domain</span>
+          </li>
+          <li class="guide-category__item">
+            Lost Cove Overlook
+            <span class="guide-category__item-distance">On the Domain</span>
+          </li>
+        </ul>
+      </div>
+      <div class="guide-category reveal">
+        <div class="guide-category__icon">&#128663;</div>
+        <h3 class="guide-category__title">Day Trips</h3>
+        <ul class="guide-category__items">
+          <li class="guide-category__item">
+            Monteagle
+            <span class="guide-category__item-distance">11 min drive</span>
+          </li>
+          <li class="guide-category__item">
+            South Cumberland State Park
+            <span class="guide-category__item-distance">16 min drive</span>
+          </li>
+          <li class="guide-category__item">
+            The Caverns
+            <span class="guide-category__item-distance">Short drive</span>
+          </li>
+          <li class="guide-category__item">
+            Chattanooga
+            <span class="guide-category__item-distance">~1 hour drive</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     PRICING
+     ============================================ -->
+<section class="pricing" id="pricing">
+  <div class="pricing__inner reveal">
+    <span class="section-label section-label--light">Pricing</span>
+    <h2 class="section-title" style="color: #fff; margin-bottom: 2rem;">The value of <em>gathering</em></h2>
+    <div class="pricing__from">Starting From</div>
+    <div class="pricing__amount">$1,000</div>
+    <div class="pricing__per">per night &middot; up to 14 guests</div>
+    <div class="pricing__value">
+      <div class="pricing__value-calc">$71 per person, per night</div>
+      <div class="pricing__value-context">
+        Less than a single room at the Sewanee Inn — with five bedrooms,
+        a chef's kitchen, a 63-foot deck, and the entire forest as your backyard.
+      </div>
+    </div>
+    <p class="pricing__note">
+      Event-based pricing applies for Commencement, Homecoming, Bonnaroo,
+      and other high-demand periods. Rates range from $1,000 to $3,200+ per night.
+    </p>
+    <a href="https://www.airbnb.com" target="_blank" rel="noopener" class="pricing__cta">
+      Check Availability
+    </a>
+  </div>
+</section>
+
+<!-- ============================================
+     ABOUT YOUR HOSTS
+     ============================================ -->
+<section class="hosts" id="hosts">
+  <div class="hosts__inner">
+    <div class="hosts__header reveal">
+      <span class="section-label">The Team</span>
+      <h2 class="section-title">Managed and designed by <em>Sewanee people</em></h2>
+    </div>
+    <div class="hosts__grid">
+      <div class="host-card reveal">
+        <div class="host-card__avatar">KK</div>
+        <h3 class="host-card__name">Kathryn Kendrick</h3>
+        <div class="host-card__role">Property Manager &middot; Sewanee '09</div>
+        <p class="host-card__bio">
+          Airbnb Superhost since 2022 with 102+ reviews and a Sewanee alumna who knows this mountain
+          inside and out. Kathryn manages every stay with warmth, precision, and a genuine love for
+          making guests feel at home on the Domain.
+        </p>
+      </div>
+      <div class="host-card reveal">
+        <div class="host-card__avatar">DB</div>
+        <h3 class="host-card__name">Debbie Ball</h3>
+        <div class="host-card__role">Interior Designer &middot; Sewanee '78</div>
+        <p class="host-card__bio">
+          The creative vision behind every room. Debbie brought decades of worldwide design experience
+          home to Sewanee, filling The Benjamin House with curated art and thoughtful details
+          that honor the mountain. She still brings fellow alumni by to see the finished work.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     REVIEWS / SOCIAL PROOF
+     ============================================ -->
+<section class="reviews" id="reviews">
+  <div class="reviews__inner">
+    <div class="reveal">
+      <span class="section-label section-label--navy">Guest Reviews</span>
+      <div class="reviews__rating">
+        <div class="reviews__stars">&#9733; &#9733; &#9733; &#9733; &#9733;</div>
+        <div class="reviews__score">4.9</div>
+        <div class="reviews__label">Guest Rating</div>
+      </div>
+    </div>
+    <div class="reviews__badges reveal">
+      <div class="review-badge">
+        <span class="review-badge__icon">&#127942;</span>
+        <span><strong>Superhost</strong> &middot; Since 2022</span>
+      </div>
+      <div class="review-badge">
+        <span class="review-badge__icon">&#128260;</span>
+        <span><strong>95%</strong> Return Guest Rate</span>
+      </div>
+    </div>
+    <div class="reviews__placeholder reveal">
+      Guest reviews for The Benjamin House are coming soon.
+      In the meantime, our hosts bring 102+ five-star reviews and five years
+      of Superhost experience to every stay.
+    </div>
+  </div>
+</section>
+
+<!-- ============================================
+     CLOSING
+     ============================================ -->
+<section class="closing" id="closing">
+  <div class="closing__bg">
+    <img src="images/sewanee-sunset.jpg"
+         alt="Blazing orange and pink sunset over the Cumberland Plateau with barn silhouette and bare winter tree" loading="lazy">
+  </div>
+  <div class="closing__overlay"></div>
+  <div class="closing__content reveal">
+    <span class="section-label section-label--light">Come Home</span>
+    <h2 class="closing__title">Where Sewanee families<br><em>come home</em></h2>
+    <p class="closing__subtitle">
+      The mountain is waiting. The deck stretches into the trees.
+      We saved you a spot.
+    </p>
+    <a href="https://www.airbnb.com" target="_blank" rel="noopener" class="closing__cta">
+      Book Your Stay
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ============================================
+     FOOTER
+     ============================================ -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__top">
+      <div>
+        <div class="footer__brand-name">The Benjamin House</div>
+        <div class="footer__brand-address">
+          127 Carpenter Circle<br>
+          Sewanee, Tennessee 37375<br>
+          On the University of the South Domain
+        </div>
+      </div>
+      <div>
+        <div class="footer__heading">Quick Links</div>
+        <ul class="footer__links">
+          <li><a href="#property">The Property</a></li>
+          <li><a href="#location">Location</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#local-guide">The Mountain</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__heading">Book</div>
+        <ul class="footer__links">
+          <li><a href="https://www.airbnb.com" target="_blank" rel="noopener">Airbnb Listing</a></li>
+          <li><a href="https://www.vrbo.com" target="_blank" rel="noopener">VRBO Listing</a></li>
+          <li><a href="#hosts">Contact Your Hosts</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <div class="footer__copyright">
+        &copy; 2025 Conscious Motivation. All rights reserved.
+      </div>
+      <div class="footer__credit">
+        The Benjamin House &middot; A Conscious Motivation Property
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Mobile Sticky CTA -->
+<div class="mobile-cta" id="mobileCta">
+  <a href="https://www.airbnb.com" target="_blank" rel="noopener" class="mobile-cta__button">
+    Book Your Stay
+  </a>
+</div>
+
+<!-- ============================================
+     JAVASCRIPT
+     ============================================ -->
+<script>
+(function() {
+  'use strict';
+
+  // ==========================================
+  // NAVIGATION
+  // ==========================================
+  const nav = document.getElementById('nav');
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+
+  // Scroll-based nav styling
+  let lastScroll = 0;
+  function handleNavScroll() {
+    const scrollY = window.scrollY;
+    if (scrollY > 80) {
+      nav.classList.add('nav--scrolled');
+    } else {
+      nav.classList.remove('nav--scrolled');
+    }
+    lastScroll = scrollY;
+  }
+
+  // Mobile nav toggle with hamburger animation
+  navToggle.addEventListener('click', function() {
+    navLinks.classList.toggle('nav__links--open');
+    navToggle.classList.toggle('nav__toggle--open');
+  });
+
+  // Close mobile nav on link click
+  navLinks.querySelectorAll('.nav__link').forEach(function(link) {
+    link.addEventListener('click', function() {
+      navLinks.classList.remove('nav__links--open');
+      navToggle.classList.remove('nav__toggle--open');
+    });
+  });
+
+  // Mobile sticky CTA - show after scrolling past hero
+  var mobileCta = document.getElementById('mobileCta');
+  function handleMobileCta() {
+    if (window.innerWidth <= 900) {
+      var heroBottom = document.getElementById('hero').getBoundingClientRect().bottom;
+      if (heroBottom < 0) {
+        mobileCta.classList.add('visible');
+      } else {
+        mobileCta.classList.remove('visible');
+      }
+    }
+  }
+
+  // ==========================================
+  // HERO LOAD ANIMATION
+  // ==========================================
+  window.addEventListener('load', function() {
+    document.querySelector('.hero').classList.add('loaded');
+  });
+
+  // ==========================================
+  // SCROLL REVEAL
+  // ==========================================
+  const revealElements = document.querySelectorAll('.reveal');
+
+  function handleReveal() {
+    const windowHeight = window.innerHeight;
+    revealElements.forEach(function(el) {
+      const rect = el.getBoundingClientRect();
+      const revealPoint = windowHeight * 0.88;
+      if (rect.top < revealPoint) {
+        el.classList.add('visible');
+      }
+    });
+  }
+
+  // ==========================================
+  // PARALLAX
+  // ==========================================
+  const parallaxDividers = document.querySelectorAll('[data-parallax]');
+
+  function handleParallax() {
+    parallaxDividers.forEach(function(section) {
+      const rect = section.getBoundingClientRect();
+      const speed = 0.3;
+      const yPos = rect.top * speed;
+      const bg = section.querySelector('.parallax-divider__bg');
+      if (bg) {
+        bg.style.transform = 'translateY(' + yPos + 'px)';
+      }
+    });
+  }
+
+  // ==========================================
+  // SMOOTH SCROLL FOR ANCHOR LINKS
+  // ==========================================
+  document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+    anchor.addEventListener('click', function(e) {
+      var targetId = this.getAttribute('href');
+      if (targetId === '#') return;
+      var target = document.querySelector(targetId);
+      if (target) {
+        e.preventDefault();
+        var offset = nav.offsetHeight + 20;
+        var targetPosition = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // ==========================================
+  // ANIMATED STAT COUNTERS
+  // ==========================================
+  var statsAnimated = false;
+  function animateStats() {
+    if (statsAnimated) return;
+    var essenceSection = document.getElementById('essence');
+    if (!essenceSection) return;
+    var rect = essenceSection.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.8) {
+      statsAnimated = true;
+      document.querySelectorAll('.essence__stat-number').forEach(function(el) {
+        var text = el.textContent.trim();
+        var target = parseFloat(text);
+        if (isNaN(target)) return;
+        var isDecimal = text.indexOf('.') !== -1;
+        var duration = 1500;
+        var start = performance.now();
+        function update(now) {
+          var elapsed = now - start;
+          var progress = Math.min(elapsed / duration, 1);
+          var eased = 1 - Math.pow(1 - progress, 3);
+          var current = target * eased;
+          if (isDecimal) {
+            el.childNodes[0].textContent = current.toFixed(1);
+          } else {
+            el.childNodes[0].textContent = Math.round(current);
+          }
+          if (progress < 1) requestAnimationFrame(update);
+        }
+        requestAnimationFrame(update);
+      });
+    }
+  }
+
+  // ==========================================
+  // OPTIMIZED SCROLL HANDLER
+  // ==========================================
+  let ticking = false;
+
+  function onScroll() {
+    if (!ticking) {
+      requestAnimationFrame(function() {
+        handleNavScroll();
+        handleReveal();
+        handleParallax();
+        handleMobileCta();
+        animateStats();
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Initial calls
+  handleNavScroll();
+  handleReveal();
+
+  // ==========================================
+  // PRELOAD CRITICAL HERO IMAGE
+  // ==========================================
+  var heroImg = new Image();
+  heroImg.src = 'https://new.sewanee.edu/files/pages/sewanee-aerial-6.jpg';
+
+})();
+</script>
+
+</body>
+</html>
